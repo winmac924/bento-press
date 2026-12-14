@@ -219,6 +219,8 @@ const resCountEl = document.getElementById('res-count');
 const resCombosEl = document.getElementById('res-combos');
 const btnNextStage = document.getElementById('btn-next-stage');
 const btnShareCard = document.getElementById('btn-share-card');
+const btnShareSns = document.getElementById('btn-share-sns');
+const SHARE_URL = 'https://winmac924.github.io/bento-press/';
 const btnResultHome = document.getElementById('btn-result-home');
 const btnRetry = document.getElementById('btn-retry');
 
@@ -1182,7 +1184,8 @@ function showResultModal(won, metrics, escapedItem, chaosAtFail = null) {
     resFillEl.textContent = `${metrics.fillPercent}%`;
     resCountEl.textContent = `${foodItems.length}品 / ${metrics.totalKcal}kcal`;
     btnShareCard.classList.remove('hidden');
-    btnShareCard.querySelector('span').textContent = '結果を画像保存';
+    btnShareCard.querySelector('span').textContent = '画像保存';
+    btnShareSns.querySelector('span').textContent = '結果をシェア';
     if (currentStageIndex < STAGES.length - 1) {
       btnNextStage.classList.remove('hidden');
       btnNextStage.textContent = `次へ：${STAGES[currentStageIndex + 1].title} →`;
@@ -1222,7 +1225,8 @@ function showResultModal(won, metrics, escapedItem, chaosAtFail = null) {
     resFillEl.textContent = `${metrics.fillPercent}%`;
     resCountEl.textContent = `${foodItems.length}品 / ${metrics.totalKcal}kcal`;
     btnShareCard.classList.remove('hidden');
-    btnShareCard.querySelector('span').textContent = '爆散現場を画像保存';
+    btnShareCard.querySelector('span').textContent = '画像保存';
+    btnShareSns.querySelector('span').textContent = '爆散をシェア';
   }
 
   resCombosEl.innerHTML = '';
@@ -1234,7 +1238,7 @@ function showResultModal(won, metrics, escapedItem, chaosAtFail = null) {
   }
 }
 
-function exportShareCard() {
+function buildShareCardCanvas() {
   if (!lastWinSnapshot) return;
   const snap = lastWinSnapshot;
   const off = document.createElement('canvas');
@@ -1478,15 +1482,67 @@ function exportShareCard() {
 
   // 6. Viral SNS Call-to-Action Footer
   c.textAlign = 'center';
-  c.font = '400 26px "Yuji Syuku", serif';
+  c.font = '400 24px "Yuji Syuku", serif';
   c.fillStyle = '#ffd86b';
-  c.fillText('あなたは何％までフタを閉められる？   #限界フタ閉め弁当', cw / 2, 1296, cw - 120);
+  c.fillText('あなたは何％までフタを閉められる？  #限界フタ閉め弁当', cw / 2, 1284, cw - 120);
+  c.font = '700 18px "Zen Maru Gothic", sans-serif';
+  c.fillStyle = 'rgba(255, 250, 240, 0.72)';
+  c.fillText('winmac924.github.io/bento-press', cw / 2, 1320);
 
-  const link = document.createElement('a');
   const tag = snap.won ? `${snap.fillPercent}pct` : `burst-${snap.fillPercent}pct`;
-  link.download = `bento-press-${tag}.png`;
-  link.href = off.toDataURL('image/png');
+  return { canvas: off, filename: `bento-press-${tag}.png`, snap };
+}
+
+function exportShareCard() {
+  const built = buildShareCardCanvas();
+  if (!built) return;
+  const link = document.createElement('a');
+  link.download = built.filename;
+  link.href = built.canvas.toDataURL('image/png');
   link.click();
+}
+
+async function shareResultToSns() {
+  const built = buildShareCardCanvas();
+  if (!built) return;
+  const { canvas: off, filename, snap } = built;
+
+  const rankText = resultRank.textContent || '';
+  const titleText = resultTitle.textContent || '';
+  const shareText = snap.won
+    ? `【限界！フタ閉め弁当】\n${snap.stageTitle}をギチギチ度 ${snap.fillPercent}%（${rankText}ランク）で完封！\n称号：「${titleText}」\n#限界フタ閉め弁当`
+    : `【限界！フタ閉め弁当】\n${snap.stageTitle}で ${snap.fillPercent}% まで詰めたのに爆散した…！\n「${titleText}」\n#限界フタ閉め弁当`;
+
+  // 1. Try native OS share sheet WITH the generated PNG image attached (iOS / Android)
+  if (typeof navigator !== 'undefined' && navigator.share) {
+    try {
+      const blob = await new Promise((resolve) => off.toBlob(resolve, 'image/png'));
+      if (blob) {
+        const file = new File([blob], filename, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: '限界！フタ閉め弁当 — BentoPress',
+            text: `${shareText}\n${SHARE_URL}`
+          });
+          return;
+        }
+      }
+      // Native text+URL share fallback (devices without file share support)
+      await navigator.share({
+        title: '限界！フタ閉め弁当 — BentoPress',
+        text: shareText,
+        url: SHARE_URL
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+
+  // 2. Desktop fallback: open X (Twitter) composer with prefilled result + URL!
+  const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(SHARE_URL)}`;
+  window.open(xUrl, '_blank', 'noopener,noreferrer');
 }
 
 function spawnPuff(x, y, count, color) {
@@ -2983,6 +3039,10 @@ btnRetry.addEventListener('click', () => {
 
 btnShareCard.addEventListener('click', () => {
   exportShareCard();
+});
+
+btnShareSns.addEventListener('click', () => {
+  shareResultToSns();
 });
 
 window.addEventListener('keydown', (e) => {

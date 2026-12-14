@@ -1107,6 +1107,12 @@ body {
   margin-top: 4px;
 }
 
+.result-share-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 8px;
+}
+
 .result-row-actions {
   display: grid;
   grid-template-columns: 1fr 1.6fr;
@@ -1115,17 +1121,33 @@ body {
 
 .btn-primary,
 .btn-secondary,
+.btn-share-x,
 .btn-next,
 .btn-ghost {
   width: 100%;
-  padding: 12px 14px;
+  padding: 12px 12px;
   border-radius: 14px;
   font-family: var(--font-brush);
-  font-size: 16px;
-  letter-spacing: 0.05em;
+  font-size: 15.5px;
+  letter-spacing: 0.04em;
   cursor: pointer;
   border: none;
   transition: transform 0.08s ease;
+}
+
+.btn-share-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(180deg, #2b2420 0%, #14100e 100%);
+  color: #fffaf0;
+  border: 1.5px solid #d9b578;
+  box-shadow: 0 3px 0 #090706;
+}
+
+.btn-share-x:active {
+  transform: translateY(2px);
 }
 
 .btn-next {

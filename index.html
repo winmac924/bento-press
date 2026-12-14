@@ -214,13 +214,23 @@
 
               <div class="result-actions">
                 <button id="btn-next-stage" class="btn-next hidden">次のステージへ →</button>
-                <button id="btn-share-card" class="btn-secondary">
-                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 8h3l1.8-2.5h6.4L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z" />
-                    <circle cx="12" cy="14" r="3.5" />
-                  </svg>
-                  <span>結果を画像保存</span>
-                </button>
+                <div class="result-share-row">
+                  <button id="btn-share-sns" class="btn-share-x">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
+                      <polyline points="16 6 12 2 8 6" />
+                      <line x1="12" y1="2" x2="12" y2="15" />
+                    </svg>
+                    <span>結果をシェア</span>
+                  </button>
+                  <button id="btn-share-card" class="btn-secondary">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 8h3l1.8-2.5h6.4L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z" />
+                      <circle cx="12" cy="14" r="3.5" />
+                    </svg>
+                    <span>画像保存</span>
+                  </button>
+                </div>
                 <div class="result-row-actions">
                   <button id="btn-result-home" class="btn-ghost">お品書き</button>
                   <button id="btn-retry" class="btn-primary">もう一丁！</button>
