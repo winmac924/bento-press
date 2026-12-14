@@ -122,6 +122,45 @@ body {
   );
 }
 
+.portfolio-back {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 224, 138, 0.6);
+  border-radius: 24px;
+  background: rgba(29, 16, 9, 0.85);
+  color: #fff6df;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.portfolio-back span {
+  color: #ffe08a;
+  font-size: 18px;
+}
+
+.portfolio-back:hover,
+.portfolio-back:focus-visible {
+  background: #5e2413;
+  outline: 2px solid #ffe08a;
+  outline-offset: 2px;
+}
+
+.opening-screen .portfolio-back {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  left: 14px;
+  z-index: 4;
+}
+
+.home-footer .portfolio-back {
+  margin: 18px auto 0;
+}
+
 .opening-stage {
   position: relative;
   z-index: 3;
@@ -286,7 +325,9 @@ body {
   position: relative;
   z-index: 3;
   flex: 1;
-  padding: 16px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+  min-height: 0;
+  overflow-y: auto;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 14px calc(18px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1204,4 +1245,14 @@ body {
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+@media (max-height: 620px) {
+  .home-stage-card { min-height: 138px; }
+  .home-content { gap: 8px; }
+  .opening-stage { padding-top: 64px; gap: 26px; }
+  .slam-1 { font-size: min(64px, 11dvh); }
+  .slam-2 { font-size: min(72px, 12dvh); }
+  .slam-3 { font-size: min(94px, 16dvh); }
+  .btn-opening-enter { padding: 12px; font-size: 21px; }
 }

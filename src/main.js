@@ -3031,7 +3031,8 @@ btnOpeningEnter.addEventListener('click', (e) => {
   leaveOpening();
 });
 
-openingScreenEl.addEventListener('click', () => {
+openingScreenEl.addEventListener('click', (event) => {
+  if (event.target.closest('a')) return;
   leaveOpening();
 });
 
