@@ -1493,12 +1493,53 @@ function buildShareCardCanvas() {
   return { canvas: off, filename: `bento-press-${tag}.png`, snap };
 }
 
-function exportShareCard() {
+async function exportShareCard() {
   const built = buildShareCardCanvas();
   if (!built) return;
+  const { canvas: off, filename } = built;
+
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+
+  // On iOS / Android, <a download> saves to the Files app instead of the Photos library.
+  // Sharing ONLY the PNG file opens the native sheet with "画像を保存" (Save to Photos) right at the top!
+  if (isMobile && typeof navigator !== 'undefined' && navigator.share) {
+    try {
+      const blob = await new Promise((resolve) => off.toBlob(resolve, 'image/png'));
+      if (blob) {
+        const file = new File([blob], filename, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file] });
+          return;
+        }
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+
+  // Fallback for mobile browsers without file-share: show a clean long-press-to-save preview overlay
+  if (isMobile) {
+    const dataUrl = off.toDataURL('image/png');
+    const overlay = document.createElement('div');
+    overlay.style.cssText =
+      'position:fixed;inset:0;z-index:9999;background:rgba(15,10,6,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;';
+    overlay.innerHTML = `
+      <div style="color:#ffe08a;font-weight:900;font-size:15px;text-align:center;">画像を長押し →「写真に保存」でカメラロールに保存できます</div>
+      <img src="${dataUrl}" alt="結果画像" style="max-width:92%;max-height:74dvh;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,0.6);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;" />
+      <button type="button" style="padding:10px 26px;border-radius:999px;border:1.5px solid #d9b578;background:#2b2420;color:#fffaf0;font-weight:900;font-size:14px;">閉じる</button>
+    `;
+    overlay.querySelector('button').addEventListener('click', () => overlay.remove());
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.remove();
+    });
+    document.body.appendChild(overlay);
+    return;
+  }
+
+  // Desktop: instant PNG download
   const link = document.createElement('a');
-  link.download = built.filename;
-  link.href = built.canvas.toDataURL('image/png');
+  link.download = filename;
+  link.href = off.toDataURL('image/png');
   link.click();
 }
 
