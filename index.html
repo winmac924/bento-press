@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>限界！フタ閉め弁当 — BentoPress</title>
+    <meta name="description" content="物理法則をねじ伏せておかずを極限まで詰め込み、フタをパチンと閉め切るバカゲー物理パズル！猫パンチ・UFO・ごま油・母の追いトマトを乗り越えろ！" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="限界！フタ閉め弁当 — BentoPress" />
+    <meta property="og:description" content="200%超えの限界盛りでフタを閉められるか！？物理法則とハプニングに挑む新感覚・弁当圧殺パズル。" />
+    <meta property="og:url" content="https://winmac924.github.io/bento-press/" />
+    <meta property="og:image" content="https://winmac924.github.io/bento-press/sprites/home_hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="限界！フタ閉め弁当 — BentoPress" />
+    <meta name="twitter:description" content="200%超えの限界盛りでフタを閉められるか！？物理法則とハプニングに挑む新感覚・弁当圧殺パズル。" />
+    <meta name="twitter:image" content="https://winmac924.github.io/bento-press/sprites/home_hero.jpg" />
+    <link rel="icon" href="./sprites/hanko_kiwami.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yuji+Syuku&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-D7GrWGPM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B7Kl2F86.css">
+  </head>
+  <body>
+    <!-- 本格朱肉かすれSVGフィルター（易・並・難・完封スタンプ用） -->
+    <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+      <defs>
+        <filter id="hanko-rough" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+    <div id="app">
+      <div class="game-shell" id="game-shell">
+        <!-- =========================================
+             ド迫力オープニング（ダンッ！ダンッ！ダンッ！）
+        ========================================= -->
+        <section id="opening-screen" class="opening-screen">
+          <img src="./sprites/home_hero.jpg" alt="" class="opening-bg-img" />
+          <div class="opening-scrim"></div>
+
+          <a class="portfolio-back" href="/#works"><span aria-hidden="true">←</span> 作品一覧へ戻る</a>
+          <div class="opening-stage">
+            <div class="opening-title-stack">
+              <div class="slam-word slam-1">限界！</div>
+              <div class="slam-word slam-2">フタ閉め</div>
+              <div class="slam-word slam-3">
+                <span>弁当</span><span class="slam-bang">!!</span>
+              </div>
+              <img src="./sprites/hanko_kiwami.png" alt="極" class="opening-seal-img" />
+            </div>
+
+            <button id="btn-opening-enter" class="btn-opening-enter" type="button">
+              <span>いざ、詰め込みへ！</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- =========================================
+             ホーム画面（選択ステージ連動背景 × 2×2ポスター札）
+        ========================================= -->
+        <section id="home-screen" class="home-screen hidden">
+          <img id="home-bg-img" src="./sprites/bg_picnic.jpg" alt="" class="home-bg-img" />
+          <div class="home-bg-scrim"></div>
+
+          <div class="home-content">
+            <header class="home-header-bar">
+              <div class="home-header-title">
+                <img src="./sprites/hanko_kiwami.png" alt="極" class="home-mini-seal-img" />
+                <span>お品書き</span>
+              </div>
+              <div class="home-header-right">
+                <span id="home-clear-count" class="home-clear-count">0 / 4</span>
+                <button id="btn-home-sound" class="lacquer-circle-btn" aria-label="サウンド切替" title="サウンド切替">
+                  <span class="sound-icon-slot" id="home-sound-icon"></span>
+                </button>
+              </div>
+            </header>
+
+            <div id="home-stage-list" class="home-stage-grid"></div>
+
+            <div class="home-footer">
+              <button id="btn-start-game" class="btn-start-game" type="button">
+                <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="8" width="18" height="11" rx="3" />
+                  <path d="M2 8.5C2 6 5.5 4.5 12 4.5S22 6 22 8.5" />
+                  <path d="M12 4.5V19" />
+                </svg>
+                <span>この弁当をつめる！</span>
+              </button>
+              <a
+                class="meshizukan-banner"
+                href="https://meshizukan.app/?utm_source=bento-press&utm_medium=home_banner&utm_campaign=crosspromo"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img src="./sprites/meshizukan_icon.png" alt="メシ図鑑" class="meshizukan-banner-icon" />
+                <div class="meshizukan-banner-body">
+                  <div class="meshizukan-banner-title">おかずが集まる『メシ図鑑』</div>
+                  <div class="meshizukan-banner-sub">食べた料理がキャラになって図鑑に集まるアプリ →</div>
+                </div>
+              </a>
+              <a class="portfolio-back" href="/#works"><span aria-hidden="true">←</span> 作品一覧へ戻る</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================
+             フルスクリーン・プレイ画面（帯なし・フローティング和風道具UI）
+        ========================================= -->
+        <main id="play-stage" class="stage-wrap hidden">
+          <canvas id="game-canvas"></canvas>
+
+          <div id="danger-vignette" class="danger-vignette"></div>
+
+          <!-- 上部フローティング和風HUD -->
+          <div id="play-hud" class="floating-hud">
+            <div class="floating-hud-left">
+              <button id="btn-home" class="lacquer-circle-btn" aria-label="ホームへ戻る" title="お品書きへ">
+                <!-- 3枚割れの和風暖簾（のれん）アイコン -->
+                <svg class="ui-icon ui-icon-craft" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="2.6" rx="1.3" />
+                  <path d="M3.2 8h5.1v10.2c0 .9-.7 1.6-1.6 1.6H4.8c-.9 0-1.6-.7-1.6-1.6V8z" />
+                  <path d="M9.5 8h5v10.2c0 .9-.7 1.6-1.6 1.6h-1.8c-.9 0-1.6-.7-1.6-1.6V8z" />
+                  <path d="M15.7 8h5.1v10.2c0 .9-.7 1.6-1.6 1.6h-1.9c-.9 0-1.6-.7-1.6-1.6V8z" />
+                </svg>
+              </button>
+              <button id="btn-sound" class="lacquer-circle-btn" aria-label="サウンド切替" title="サウンド切替"></button>
+              <button id="btn-reset" class="lacquer-circle-btn" aria-label="やり直す" title="やり直す">
+                <!-- 太筆の巻き戻り矢印 -->
+                <svg class="ui-icon ui-icon-craft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 13a7.2 7.2 0 1 0 2.2-6.2L4.2 9.4" />
+                  <path d="M4.2 4.2v5.2h5.2" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- 和紙の掛け札メーター -->
+            <div class="washi-meter-plaque">
+              <span id="hud-stage-name" class="plaque-stage-name">ピクニックわっぱ</span>
+              <div class="plaque-fill-row">
+                <span id="stat-fill" class="plaque-fill-val">0%</span>
+                <span id="hud-target-text" class="plaque-target">/ 100%</span>
+              </div>
+              <div id="turn-timer-wrap" class="turn-timer-slim hidden">
+                <div id="turn-timer-fill" class="turn-timer-fill"></div>
+              </div>
+            </div>
+
+            <!-- 漆器の小皿（次のおかず実画像） -->
+            <div id="next-food-pill" class="lacquer-dish-next" title="次のおかず">
+              <span class="next-mini-label">次</span>
+              <img id="next-food-img" class="next-food-thumb" src="./sprites/onigiri.png" alt="次のおかず" />
+            </div>
+          </div>
+
+          <div id="floating-hint" class="floating-hint">
+            横スライドで狙って → 離して投下！
+          </div>
+
+          <div id="mega-banner" class="mega-banner hidden">
+            <span class="mega-stamp">特大</span>
+            <span id="mega-banner-text">特大おかず襲来!!</span>
+          </div>
+
+          <div id="pressure-banner" class="pressure-banner hidden">
+            <div class="pressure-label" id="pressure-text">ギギギ… 押し込み中！</div>
+            <div class="pressure-track">
+              <div id="pressure-fill" class="pressure-fill"></div>
+            </div>
+          </div>
+
+          <!-- 下部フローティング操作道具（フッター帯なし！カウンター直置き感） -->
+          <div id="play-controls" class="floating-controls">
+            <button id="btn-rotate" class="wood-rotate-knob" type="button" aria-label="45度回転">
+              <svg class="ui-icon ui-icon-rotate ui-icon-craft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 13a7.2 7.2 0 1 1-2.2-6.2l3 2.6" />
+                <path d="M19.8 4.2v5.2h-5.2" />
+              </svg>
+              <span>回転</span>
+            </button>
+
+            <button id="btn-lid" class="sanada-lid-btn" type="button" disabled>
+              <span class="sanada-cord" aria-hidden="true"></span>
+              <span class="lid-main" id="btn-lid-label">あと4品つめよう</span>
+              <span class="lid-sub" id="btn-lid-sub">長押しでフタを押し込む</span>
+            </button>
+          </div>
+
+          <!-- リザルトお品書きカード -->
+          <div id="result-overlay" class="result-overlay hidden">
+            <div class="result-card" id="result-card">
+              <!-- 成功時に自分の弁当写真を右上にペタッと貼るポラロイド -->
+              <div id="res-photo-pin" class="res-photo-pin hidden">
+                <span class="washi-tape" aria-hidden="true"></span>
+                <img id="res-bento-photo" src="" alt="完成した弁当" />
+              </div>
+
+              <div id="result-badge" class="result-badge">完封!!</div>
+              <div id="result-rank-wrap" class="result-rank-wrap">
+                <svg id="burst-splash-svg" class="burst-splash-svg hidden" viewBox="0 0 180 96" aria-hidden="true">
+                  <path d="M90 6 L104 28 L134 10 L124 36 L168 30 L138 52 L174 72 L130 68 L142 92 L104 74 L90 94 L76 74 L38 92 L50 68 L6 72 L42 52 L12 30 L56 36 L46 10 L76 28 Z" fill="rgba(201, 45, 32, 0.16)" stroke="#c92d20" stroke-width="2.2" />
+                </svg>
+                <div id="result-rank" class="result-rank">S+</div>
+              </div>
+              <div id="result-title" class="result-title">限界わっぱ職人</div>
+
+              <div class="result-grid">
+                <div class="result-metric">
+                  <span>スコア</span>
+                  <strong id="res-score">0</strong>
+                </div>
+                <div class="result-metric">
+                  <span>自己ベスト</span>
+                  <strong id="res-best">0</strong>
+                </div>
+                <div class="result-metric">
+                  <span>ギチギチ度</span>
+                  <strong id="res-fill">0%</strong>
+                </div>
+                <div class="result-metric">
+                  <span>品数・熱量</span>
+                  <strong id="res-count">0品 / 0kcal</strong>
+                </div>
+              </div>
+
+              <div id="res-combos" class="res-combos"></div>
+
+              <div class="result-actions">
+                <button id="btn-next-stage" class="btn-next hidden">次のステージへ →</button>
+                <div class="result-share-row">
+                  <button id="btn-share-sns" class="btn-share-x">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
+                      <polyline points="16 6 12 2 8 6" />
+                      <line x1="12" y1="2" x2="12" y2="15" />
+                    </svg>
+                    <span>結果をシェア</span>
+                  </button>
+                  <button id="btn-share-card" class="btn-secondary">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 8h3l1.8-2.5h6.4L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z" />
+                      <circle cx="12" cy="14" r="3.5" />
+                    </svg>
+                    <span>画像保存</span>
+                  </button>
+                </div>
+                <div class="result-row-actions">
+                  <button id="btn-result-home" class="btn-ghost">お品書き</button>
+                  <button id="btn-retry" class="btn-primary">もう一丁！</button>
+                </div>
+                <a
+                  class="meshizukan-banner compact"
+                  href="https://meshizukan.app/?utm_source=bento-press&utm_medium=result_banner&utm_campaign=crosspromo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img src="./sprites/meshizukan_icon.png" alt="メシ図鑑" class="meshizukan-banner-icon" />
+                  <div class="meshizukan-banner-body">
+                    <div class="meshizukan-banner-title">リアルな料理も集める『メシ図鑑』</div>
+                    <div class="meshizukan-banner-sub">食べた料理がキャラになって図鑑に集まるアプリ →</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
